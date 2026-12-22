@@ -4,7 +4,9 @@ OpenSMTPd filter which rejects eMails based on configurable subject patterns.
 
 ## Build
 
-Compile like any other Rust program: `cargo build -r`
+Install the build dependencies first: GMime 3 (`libgmime-3.0-dev`), PCRE2 (`libpcre2-dev`), libclang (`libclang-dev`) and `pkg-config`.
+
+Then compile like any other Rust program: `cargo build -r`
 
 Find the resulting binary directly under `target/release/`.
 
