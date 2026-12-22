@@ -1,5 +1,5 @@
 use crate::cnt_iter::CounterIterator;
-use regex::Regex;
+use crate::pcre::{Error as RegexError, Regex};
 use std::ffi::OsString;
 use std::fs::File;
 use std::io::{self, BufRead, BufReader};
@@ -15,7 +15,7 @@ pub(crate) enum ParseArgsError {
     EmptyName,
     BadFile(io::Error),
     BadLine(usize, io::Error),
-    BadRegex(usize, regex::Error),
+    BadRegex(usize, RegexError),
 }
 
 pub(crate) fn blame_user(err: ParseArgsError, consumed: usize) {

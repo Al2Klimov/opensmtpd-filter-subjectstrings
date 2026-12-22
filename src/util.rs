@@ -41,7 +41,7 @@ pub(crate) fn scan_content(
                         }
                     }
                     Matcher::RegExp(rgx) => {
-                        if rgx.find(content).is_some() {
+                        if rgx.is_match(content) {
                             writeln!(std_err, "Forbidden regex found in {}: {}", kind, rgx)?;
 
                             *allow = false;
@@ -126,7 +126,9 @@ mod tests {
 
     #[test]
     fn scan_content_regex_match_denies() {
-        let blacklist = vec![Matcher::RegExp(regex::Regex::new(r"sp[a@]m").unwrap())];
+        let blacklist = vec![Matcher::RegExp(
+            crate::pcre::Regex::new(r"sp[a@]m").unwrap(),
+        )];
         let mut allow = true;
         let mut err_buf = Vec::new();
         scan_content(
@@ -142,7 +144,9 @@ mod tests {
 
     #[test]
     fn scan_content_regex_no_match_allows() {
-        let blacklist = vec![Matcher::RegExp(regex::Regex::new(r"sp[a@]m").unwrap())];
+        let blacklist = vec![Matcher::RegExp(
+            crate::pcre::Regex::new(r"sp[a@]m").unwrap(),
+        )];
         let mut allow = true;
         let mut err_buf = Vec::new();
         scan_content(

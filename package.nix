@@ -1,5 +1,8 @@
 {
   lib,
+  pkg-config,
+  gmime3,
+  pcre2,
   rustPlatform,
 }:
 
@@ -17,6 +20,15 @@ rustPlatform.buildRustPackage {
   };
 
   cargoLock.lockFile = ./Cargo.lock;
+
+  nativeBuildInputs = [
+    pkg-config
+    rustPlatform.bindgenHook
+  ];
+  buildInputs = [
+    gmime3
+    pcre2
+  ];
 
   meta = {
     license = lib.licenses.gpl3Only;

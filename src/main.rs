@@ -1,9 +1,12 @@
 mod cli;
 mod cnt_iter;
+mod ffi;
+mod gmime;
+mod pcre;
 mod util;
 
 use cli::{Matcher, blame_user, parse_cmdline};
-use mail_parser::MessageParser;
+use gmime::subject;
 use std::collections::HashMap;
 use std::env::args_os;
 use std::io::{self, BufRead, Write, stderr, stdin, stdout};
@@ -115,18 +118,18 @@ fn main() -> io::Result<()> {
                                 "|{}",
                                 if match sessions.get(session) {
                                     None => true,
-                                    Some(mail) => match MessageParser::new().parse_headers(mail) {
+                                    Some(mail) => match subject(mail) {
                                         None => {
                                             writeln!(std_err, "Malformed eMail:")?;
                                             std_err.write_all(mail)?;
                                             writeln!(std_err, ".")?;
                                             true
                                         }
-                                        Some(mail) => {
+                                        Some(subj) => {
                                             let mut allow = true;
 
                                             scan_content(
-                                                mail.subject(),
+                                                subj.as_deref(),
                                                 "subject",
                                                 &blacklist,
                                                 &mut allow,
